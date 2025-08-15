@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Celeb Fight Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Главное меню -->
+    <div id="menu">
+      <h1>Celeb Fight Arena</h1>
+      <button onclick="startFight()">Начать бой</button>
+      <button onclick="openAdmin()">Админ-панель</button>
+    </div>
+
+    <!-- Татализатор -->
+    <div id="bet" style="display:none;">
+      <h2>Сделайте ставку!</h2>
+      <p id="fighters"></p>
+      <button onclick="placeBet(0)" id="btn1"></button>
+      <button onclick="placeBet(1)" id="btn2"></button>
+    </div>
+
+    <!-- Арена -->
+    <div id="arena" style="display:none;">
+      <h2>Бой начинается!</h2>
+      <div class="ring">
+        <div class="fighter" id="fighter1"></div>
+        <div class="vs">VS</div>
+        <div class="fighter" id="fighter2"></div>
+      </div>
+      <p id="result"></p>
+      <button onclick="reset()">Новый бой</button>
+    </div>
+
+    <!-- Админ-панель -->
+    <div id="admin" style="display:none;">
+      <h2>Админ: Управление бойцами</h2>
+      <input type="text" id="newFighter" placeholder="Имя нового бойца" />
+      <button onclick="addFighter()">Добавить</button>
+      <ul id="fighterList"></ul>
+      <button onclick="closeAdmin()">Закрыть</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
